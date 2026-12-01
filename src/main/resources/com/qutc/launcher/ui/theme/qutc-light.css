@@ -355,3 +355,36 @@
     -fx-text-fill: #6B7892;
     -fx-font-size: 20px;
 }
+/* ---------- 自绘下拉（ChoiceMenu，浅色） ---------- */
+.choice-menu {
+    -fx-background-color: #F4F6FB;
+    -fx-background-radius: 10;
+    -fx-border-color: #DCE2EE;
+    -fx-border-radius: 10;
+    -fx-padding: 5 10 5 10;
+    -fx-text-fill: #1B2130;
+    -fx-font-family: "Microsoft YaHei UI", "Microsoft YaHei";
+    -fx-font-size: 13px;
+}
+.choice-menu:hover { -fx-border-color: #C3CCDD; }
+.choice-menu-popup {
+    -fx-background-color: #F8FAFE;
+    -fx-background-radius: 10;
+    -fx-border-color: #C9D3E2;
+    -fx-border-radius: 10;
+    -fx-padding: 4;
+    -fx-effect: dropshadow(gaussian, rgba(20, 30, 60, 0.18), 18, 0.2, 0, 6);
+}
+.choice-menu-row { -fx-background-radius: 6; -fx-cursor: hand; }
+.choice-menu-row:hover { -fx-background-color: #E8EEF9; }
+.choice-menu-row-selected { -fx-background-color: #DDE7F8; }
+.choice-menu-item {
+    -fx-text-fill: #1A2233;
+    -fx-font-family: "Microsoft YaHei UI", "Microsoft YaHei";
+    -fx-font-size: 13px;
+}
+.mod-icon-letter {
+    -fx-text-fill: #1B2130;
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+}

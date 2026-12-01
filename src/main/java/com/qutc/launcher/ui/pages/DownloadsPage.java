@@ -11,6 +11,7 @@ import com.qutc.launcher.core.version.VersionManifestService;
 import com.qutc.launcher.download.Downloader;
 import com.qutc.launcher.download.MirrorResolver;
 import com.qutc.launcher.thread.Async;
+import com.qutc.launcher.ui.components.ChoiceMenu;
 import com.qutc.launcher.ui.components.Dialogs;
 import com.qutc.launcher.ui.service.ModpackImportService;
 import com.qutc.launcher.ui.service.VersionFolderImporter;
@@ -58,7 +59,7 @@ public final class DownloadsPage implements Page {
     private final VBox root = new VBox(14);
     private final ListView<VersionManifest.Entry> list = new ListView<>();
     private final TextField search = new TextField();
-    private final ChoiceBox<String> typeFilter = new ChoiceBox<>();
+    private final ChoiceMenu<String> typeFilter = new ChoiceMenu<>("类型");
     private final Label counter = new Label();
     private final Label sourceLabel = new Label();
     private final ProgressBar progress = new ProgressBar(0);
@@ -71,7 +72,7 @@ public final class DownloadsPage implements Page {
     private VBox modsPane;
     private VBox packsPane;
     private StackPane contentStack;
-    private ChoiceBox<String> modTarget;
+    private ChoiceMenu<String> modTarget;
 
     public DownloadsPage() {
         this.mirrors = MirrorResolver.of(ConfigManager.get());
@@ -173,9 +174,9 @@ public final class DownloadsPage implements Page {
         search.setPrefWidth(240);
         search.textProperty().addListener((observable, oldValue, newValue) -> applyFilter());
 
-        typeFilter.getItems().addAll(ALL, RELEASE, SNAPSHOT, OLD);
+        typeFilter.addItems(ALL, RELEASE, SNAPSHOT, OLD);
         typeFilter.setValue(RELEASE);
-        typeFilter.getStyleClass().add("choice-box-dark");
+        
         typeFilter.valueProperty().addListener((observable, oldValue, newValue) -> applyFilter());
 
         Button refresh = new Button("刷新清单");
@@ -235,26 +236,24 @@ public final class DownloadsPage implements Page {
         query.getStyleClass().add("text-field-dark");
         query.setPrefWidth(250);
 
-        ChoiceBox<String> gameVer = new ChoiceBox<>();
-        gameVer.getItems().addAll("不限版本", "1.21.1", "1.20.6", "1.20.4", "1.20.1",
+        ChoiceMenu<String> gameVer = new ChoiceMenu<>("不限版本");
+        gameVer.addItems("不限版本", "1.21.1", "1.20.6", "1.20.4", "1.20.1",
                 "1.19.4", "1.18.2", "1.16.5", "1.12.2", "1.8.9", "1.7.10");
         gameVer.setValue("不限版本");
-        gameVer.getStyleClass().add("choice-box-dark");
-        gameVer.setPrefWidth(116);
+        
+        gameVer.setPrefWidthValue(116);
         gameVer.setMinWidth(116);
+
+        ChoiceMenu<String> loader = new ChoiceMenu<>("不限加载器");
+        loader.addItems("不限加载器", "Fabric", "Forge", "NeoForge", "Quilt");
+        loader.setValue("不限加载器");
+        loader.setPrefWidthValue(126);
+        loader.setMinWidth(126);
 
         HBox toolbar = new HBox(8, query, gameVer);
         if (isMod) {
-            ChoiceBox<String> loader = new ChoiceBox<>();
-            loader.getItems().addAll("不限加载器", "Fabric", "Forge", "NeoForge", "Quilt");
-            loader.setValue("不限加载器");
-            loader.getStyleClass().add("choice-box-dark");
-            loader.setUserData("loader");
-            loader.setPrefWidth(126);
-            loader.setMinWidth(126);
-            modTarget = new ChoiceBox<>();
-            modTarget.getStyleClass().add("choice-box-dark");
-            modTarget.setPrefWidth(200);
+            modTarget = new ChoiceMenu<>("选择目标版本");
+            modTarget.setPrefWidthValue(200);
             modTarget.setMinWidth(200);
             toolbar.getChildren().addAll(loader, modTarget);
             refreshModTargets();
@@ -280,15 +279,9 @@ public final class DownloadsPage implements Page {
 
         Runnable runSearch = () -> {
             String gv = "不限版本".equals(gameVer.getValue()) ? null : gameVer.getValue();
-            String ld = null;
-            for (javafx.scene.Node node : toolbar.getChildren()) {
-                if (node instanceof ChoiceBox<?> box && "loader".equals(box.getUserData())) {
-                    String value = (String) box.getValue();
-                    if (value != null && !"不限加载器".equals(value)) {
-                        ld = value.toLowerCase(Locale.ROOT);
-                    }
-                }
-            }
+            String loaderValue = loader.getValue();
+            String ld = loaderValue == null || "不限加载器".equals(loaderValue)
+                    ? null : loaderValue.toLowerCase(Locale.ROOT);
             searchCommunity(kind, query.getText(), gv, ld, results, status);
         };
         doSearch.setOnAction(e -> runSearch.run());
@@ -324,7 +317,8 @@ public final class DownloadsPage implements Page {
             String selected = modTarget.getValue();
             List<String> ids = entries.stream().filter(entry -> !entry.hidden())
                     .map(VersionService.Entry::versionId).toList();
-            modTarget.getItems().setAll(ids);
+            
+            modTarget.setItems(ids);
             if (selected != null && ids.contains(selected)) {
                 modTarget.setValue(selected);
             } else if (!ids.isEmpty()) {
@@ -532,6 +526,10 @@ public final class DownloadsPage implements Page {
             iconClip.setArcHeight(20);
             iconBox.setClip(iconClip);
             String iconUrl = item.iconUrl();
+            Label letter = new Label(item.title() == null || item.title().isBlank()
+                    ? "?" : item.title().substring(0, 1).toUpperCase());
+            letter.getStyleClass().add("mod-icon-letter");
+            iconBox.getChildren().add(letter);
             if (iconUrl != null && !iconUrl.isBlank()) {
                 javafx.scene.image.ImageView icon = new javafx.scene.image.ImageView(
                         new javafx.scene.image.Image(iconUrl, 88, 88, true, true, true));

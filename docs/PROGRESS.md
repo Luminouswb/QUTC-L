@@ -963,3 +963,11 @@ UI 美化收尾：浅色主题、主题切换持久化、列表/徽标细节打�
 - 顶栏更深 / 导航更浅：暗色 `.title-bar #090C11`、`.nav-bar #1A2030`；浅色 `.title-bar #D7DFEC`、`.nav-bar #FFFFFF`。
 - 皮肤卡：底部椭圆投影 + 点击回弹，与主页其他卡片风格统一。
 - 证据：`target/ui190-home-polish.png`（设置页 + 暗色下拉弹层）、`target/ui191-home-polish2.png`（主页）。
+## 修复下拉弹层白底 + mod/整合包图标占位
+
+- 根因：`ChoiceBox` 的弹层是独立 Popup 窗口，不继承主窗口样式表，所以始终显示 Modena 默认白底。
+- 新增 `ui/components/ChoiceMenu.java`：自绘下拉（Button + Popup + 自建 VBox 行），弹层内容是我们自己的节点，
+  显式把 `Scene.getStylesheets()` 复制给弹层列表；下载中心的筛选下拉（类型/游戏版本/加载器/目标版本）全部改用 `ChoiceMenu`。
+- 新增 `.choice-menu*` 双主题样式（深色 `#1A2030`、浅色 `#F8FAFE`，13px 雅黑、hover/选中高亮）。
+- 图标加载慢：Modrinth 图标在 `cdn.modrinth.com`（本机不稳定）。现在图标框**先显示首字母色块**，图片异步加载成功后覆盖；加载失败仍保留字母，不再出现空白方块。
+- 证据：`target/ui192-downloads.png`（下载中心，筛选项已换成深色自绘下拉）。
