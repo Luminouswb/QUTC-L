@@ -135,8 +135,14 @@ public final class HomePage implements Page {
         header.setAlignment(Pos.CENTER_LEFT);
 
         VBox playCard = buildPlayCard();
+        com.qutc.launcher.ui.theme.Ui.cardFeedback(playCard);
 
-        VBox side = new VBox(10, buildMemoryCard(), buildJavaCard());
+        VBox memoryCard = buildMemoryCard();
+        VBox javaCard = buildJavaCard();
+        com.qutc.launcher.ui.theme.Ui.cardFeedback(memoryCard);
+        com.qutc.launcher.ui.theme.Ui.cardFeedback(javaCard);
+
+        VBox side = new VBox(10, memoryCard, javaCard);
         side.setPrefWidth(280);
         side.setMinWidth(260);
         side.setMaxWidth(280);

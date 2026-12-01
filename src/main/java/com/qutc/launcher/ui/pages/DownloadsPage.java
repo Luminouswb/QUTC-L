@@ -522,12 +522,36 @@ public final class DownloadsPage implements Page {
                 installMod(item, versionId, status, install);
             });
 
+            javafx.scene.layout.StackPane iconBox = new javafx.scene.layout.StackPane();
+            iconBox.getStyleClass().add("mod-icon");
+            iconBox.setMinSize(44, 44);
+            iconBox.setPrefSize(44, 44);
+            iconBox.setMaxSize(44, 44);
+            javafx.scene.shape.Rectangle iconClip = new javafx.scene.shape.Rectangle(44, 44);
+            iconClip.setArcWidth(20);
+            iconClip.setArcHeight(20);
+            iconBox.setClip(iconClip);
+            String iconUrl = item.iconUrl();
+            if (iconUrl != null && !iconUrl.isBlank()) {
+                javafx.scene.image.ImageView icon = new javafx.scene.image.ImageView(
+                        new javafx.scene.image.Image(iconUrl, 88, 88, true, true, true));
+                icon.setFitWidth(44);
+                icon.setFitHeight(44);
+                icon.setPreserveRatio(true);
+                iconBox.getChildren().add(icon);
+            } else {
+                Label glyph = new Label(kind == ModrinthClient.Kind.MODPACK ? "▣" : "◆");
+                glyph.getStyleClass().add("mod-icon-glyph");
+                iconBox.getChildren().add(glyph);
+            }
+
             VBox text = new VBox(4, name, description, meta);
             Region spacer = new Region();
             HBox.setHgrow(text, Priority.ALWAYS);
-            HBox row = new HBox(12, text, install);
+            HBox row = new HBox(12, iconBox, text, install);
             row.setAlignment(Pos.CENTER_LEFT);
             row.setPadding(new Insets(8, 6, 8, 6));
+            Ui.cardFeedback(row);
             setGraphic(row);
             setText(null);
         }

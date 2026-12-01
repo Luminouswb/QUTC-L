@@ -28,7 +28,13 @@ public final class SkinFlat2D extends StackPane {
         view.setImage(render(null, false));
         view.fitHeightProperty().bind(heightProperty().subtract(18));
         view.fitWidthProperty().bind(widthProperty().subtract(18));
-        getChildren().add(view);
+        javafx.scene.shape.Ellipse shadow = new javafx.scene.shape.Ellipse(34, 6);
+        shadow.setFill(javafx.scene.paint.Color.rgb(0, 0, 0, 0.35));
+        shadow.setEffect(new javafx.scene.effect.GaussianBlur(8));
+        javafx.scene.layout.StackPane.setAlignment(shadow, javafx.geometry.Pos.BOTTOM_CENTER);
+        shadow.setTranslateY(-14);
+        getChildren().addAll(shadow, view);
+        com.qutc.launcher.ui.theme.Ui.cardFeedback(this);
     }
 
     public void setSkin(Image skin, boolean slim) {

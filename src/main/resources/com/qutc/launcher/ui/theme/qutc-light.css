@@ -319,3 +319,39 @@
 .account-popup-delete:hover {
     -fx-text-fill: #D64545;
 }
+/* ---------- 顶栏更深 / 左栏更浅 / 下拉弹层跟随主题 ---------- */
+.app-shell { -fx-background-color: linear-gradient(to bottom right, #F2F5FA, #E9EEF7 55%, #EEF2F8); }
+.title-bar { -fx-background-color: #D7DFEC; -fx-background-radius: 16 16 0 0; }
+.nav-bar { -fx-background-color: #FFFFFF; }
+
+.combo-box-popup .list-view, .choice-box-popup .list-view {
+    -fx-background-color: #F8FAFE;
+    -fx-border-color: #C9D3E2;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-padding: 4;
+}
+.combo-box-popup .list-cell, .choice-box-popup .list-cell {
+    -fx-text-fill: #1A2233;
+    -fx-font-family: "Microsoft YaHei UI", "Microsoft YaHei";
+    -fx-font-size: 13px;
+    -fx-padding: 7 12 7 12;
+}
+.combo-box-popup .list-cell:filled:hover, .choice-box-popup .list-cell:filled:hover {
+    -fx-background-color: #E8EEF9;
+    -fx-background-radius: 6;
+}
+.combo-box-popup .list-cell:filled:selected, .choice-box-popup .list-cell:filled:selected {
+    -fx-background-color: #DDE7F8;
+    -fx-text-fill: #0F1626;
+    -fx-background-radius: 6;
+}
+/* 下载列表图标 */
+.mod-icon {
+    -fx-background-color: rgba(20, 30, 60, 0.06);
+    -fx-background-radius: 12;
+}
+.mod-icon-glyph {
+    -fx-text-fill: #6B7892;
+    -fx-font-size: 20px;
+}

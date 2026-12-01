@@ -955,3 +955,11 @@ UI 美化收尾：浅色主题、主题切换持久化、列表/徽标细节打�
 - 渲染：`SkinFlat2D` 2D 正视图（头/身/双臂/双腿 + 帽子/外套/袖子/裤腿叠加层），4× 最近邻放大。
 - 证据：`target/ui183-steve-full.png`（离线账号 lelele 的 Steve 全身+头像）、`target/ui184-steve-zoom.png`。
 - 测试：144/144 通过。
+## UI 打磨：点击动效 / 下载图标 / 下拉弹层主题 / 顶栏与导航配色 / 皮肤卡
+
+- `Ui.cardFeedback(Node)`：按下缩小到 0.985、松开 EASE_OUT 回弹；已应用于主页快速启动卡、智能内存卡、Java 状态卡、下载列表行、皮肤卡。
+- 下载中心 Mod/整合包列表：新增 44×44 圆角图标（Modrinth `Project.iconUrl`，加载失败或空则显示 ▣/◆ 占位），行内布局改为「图标 + 文字 + 安装按钮」。
+- 下拉弹层：暗色主题弹层 `#1A2030` + 圆角 + 13px 雅黑 + hover/选中高亮；浅色主题 `#F8FAFE` + 深色文字，不再纯白刺眼。
+- 顶栏更深 / 导航更浅：暗色 `.title-bar #090C11`、`.nav-bar #1A2030`；浅色 `.title-bar #D7DFEC`、`.nav-bar #FFFFFF`。
+- 皮肤卡：底部椭圆投影 + 点击回弹，与主页其他卡片风格统一。
+- 证据：`target/ui190-home-polish.png`（设置页 + 暗色下拉弹层）、`target/ui191-home-polish2.png`（主页）。

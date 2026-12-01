@@ -99,6 +99,22 @@ public final class Ui {
         return button;
     }
 
+    /** 卡片/板块的点击反馈：按下轻微缩小、松开回弹。 */
+    public static void cardFeedback(javafx.scene.Node node) {
+        ScaleTransition press = new ScaleTransition(Duration.millis(90), node);
+        press.setToX(0.985);
+        press.setToY(0.985);
+        ScaleTransition release = new ScaleTransition(Duration.millis(150), node);
+        release.setToX(1.0);
+        release.setToY(1.0);
+        release.setInterpolator(javafx.animation.Interpolator.EASE_OUT);
+        node.setOnMousePressed(event -> {
+            if (event.isPrimaryButtonDown()) {
+                press.playFromStart();
+            }
+        });
+        node.setOnMouseReleased(event -> release.playFromStart());
+    }
     /** 页面切换：淡入 + 轻微上移。 */
     public static void animatePageIn(Node node) {
         node.setOpacity(0);
